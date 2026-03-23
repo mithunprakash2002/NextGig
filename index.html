@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGig | Where Employees Meet Employers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+<header>
+    <h1>NextGig: WHERE EMPLOYEES MEET EMPLOYERS</h1>
+</header>
+
+<nav>
+    <button onclick="showPage('home')">HOME</button>
+    <button id="signupNav" onclick="showPage('signup')">SIGNUP</button>
+    <button id="loginNav" onclick="showPage('login')">LOGIN</button>
+    <button id="logoutNav" onclick="logout()" style="display:none; background: var(--danger-color);">LOGOUT</button>
+    <button onclick="toggleTheme()" class="theme-btn">THEME</button>
+</nav>
+
+<div class="container">
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <h2>Career Marketplace</h2>
+        <div class="btn-group">
+            <button onclick="protectedRoute('postjob')" class="main-btn">POST JOB</button>
+            <button onclick="protectedRoute('getjob')" class="main-btn">GET JOB</button>
+        </div>
+    </div>
+
+    <!-- SIGNUP PAGE -->
+    <div id="signup" class="page">
+        <h2>SIGNUP</h2>
+        <form onsubmit="handleAuth(event)">
+            <label>NAME</label>
+            <input type="text" placeholder="Full Name" pattern="[A-Za-z\s]{3,20}" required>
+            <label>PHONE NUMBER</label>
+            <input type="text" placeholder="10 Digits" pattern="\d{10}" required>
+            <label>PASSWORD</label>
+            <input type="password" placeholder="Min 3 characters" minlength="3" maxlength="20" required>
+            <button type="submit" class="full-btn">REGISTER</button>
+        </form>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="login" class="page">
+        <h2>LOGIN</h2>
+        <form onsubmit="handleAuth(event)">
+            <label>PHONE NUMBER</label>
+            <input type="text" placeholder="10 Digits" pattern="\d{10}" required>
+            <label>PASSWORD</label>
+            <input type="password" placeholder="Enter Password" minlength="3" maxlength="20" required>
+            <button type="submit" class="full-btn">ACCESS ACCOUNT</button>
+        </form>
+    </div>
+
+    <!-- POST JOB PAGE -->
+    <div id="postjob" class="page">
+        <h2>POST NEW VACANCY</h2>
+        <form onsubmit="handlePostJob(event)">
+            <label>JOB TITLE</label>
+            <input type="text" id="pTitle" placeholder="e.g. Software Engineer" pattern="[A-Za-z\s]{3,30}" required>
+            <label>COMPANY NAME</label>
+            <input type="text" id="pCompany" placeholder="e.g. NextGen Tech" pattern="[A-Za-z\s]{3,30}" required>
+            <label>LOCATION</label>
+            <input type="text" id="pLocation" placeholder="e.g. New York" pattern="[A-Za-z\s]{3,30}" required>
+            <label>CONTACT PHONE</label>
+            <input type="text" id="pPhone" placeholder="10 Digits" pattern="\d{10}" required>
+            <label>MONTHLY SALARY ($1,001 - $999,999)</label>
+            <input type="number" id="pSalary" min="1001" max="999999" required>
+            <button type="submit" class="full-btn">POST VACANCY</button>
+        </form>
+    </div>
+
+    <!-- GET JOB PAGE -->
+    <div id="getjob" class="page">
+        <h2>AVAILABLE OPPORTUNITIES</h2>
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search by job or company..." onkeyup="renderJobs()">
+        </div>
+        <div id="jobListing" class="job-grid"></div>
+    </div>
+</div>
+
+<footer>
+    <div class="social-icons">
+        <img src="https://cdn-icons-png.flaticon.com" onclick="window.open('https://instagram.com', '_blank')">
+        <img src="https://cdn-icons-png.flaticon.com" onclick="window.open('https://facebook.com', '_blank')">
+        <img src="https://cdn-icons-png.flaticon.com" onclick="window.open('https://twitter.com', '_blank')">
+        <img src="https://cdn-icons-png.flaticon.com" onclick="window.open('https://linkedin.com', '_blank')">
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
